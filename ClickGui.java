@@ -280,7 +280,7 @@ public class ClickGui extends Screen {
     // ---------- category panel ----------
 
     private void panel(int c, float x, float y, float open) {
-        int n = CAT_COUNT[c], start = CAT_START[c];
+        int start = CAT_START[c], n = Math.min(CAT_COUNT[c], MODS.length - start);
         float h = panelHeight(c);
         float alpha = Math.max(0.01f, open);
         int flags = ImGuiWindowFlags.NoDecoration | ImGuiWindowFlags.NoMove | ImGuiWindowFlags.NoResize
